@@ -111,7 +111,7 @@ export function Challenges() {
       <div className="grid gap-5 rounded-3xl bg-forest p-7 text-white md:grid-cols-[1fr_auto] md:items-center md:p-9">
         <div>
           <p className="text-xs font-bold tracking-[.18em] text-blue-100">SEU PROGRESSO NA API</p>
-          <h2 className="mt-2 font-serif text-3xl font-bold">Cada atitude conta.</h2>
+          <h2 className="mt-2 font-display text-3xl font-bold">Cada atitude conta.</h2>
           <p className="mt-2 text-sm text-blue-100">Os pontos são contabilizados após a aprovação do registro.</p>
           <div className="mt-6 h-3 overflow-hidden rounded-full bg-white/20">
             <div className="h-full rounded-full bg-blue-200 transition-all" style={{ width: `${progress}%` }} />
@@ -148,7 +148,7 @@ export function Challenges() {
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold tracking-[.16em] text-clay">AÇÕES DISPONÍVEIS</p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-forest">Desafios da comunidade</h2>
+          <h2 className="mt-2 font-display text-3xl font-bold text-forest">Desafios da comunidade</h2>
         </div>
         <label className="text-sm font-semibold text-slate-600">
           Filtrar por categoria
@@ -173,7 +173,7 @@ export function Challenges() {
               <span className="rounded-full bg-mint px-3 py-1 text-xs font-bold text-forest">{categoryNames.get(action.codigoCategoria) ?? `Categoria ${action.codigoCategoria}`}</span>
               <span className="text-xl" aria-hidden="true">{approved ? '🏆' : '🌱'}</span>
             </div>
-            <h3 className="mt-5 font-serif text-xl font-bold text-forest">{action.nome}</h3>
+            <h3 className="mt-5 font-display text-xl font-bold text-forest">{action.nome}</h3>
             <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{action.descricao || 'Ação sustentável cadastrada pela equipe Soul Up.'}</p>
             <div className="mt-5 flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>⭐ {action.pontosEcoa} Ecoa Points</span>

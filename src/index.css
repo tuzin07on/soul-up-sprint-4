@@ -1,17 +1,34 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Gabarito";
+  src: url("/fonts/gabarito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 @theme {
-  --color-forest: #124e9a;
-  --color-mint: #dbeafe;
-  --color-sand: #f7fbff;
-  --color-clay: #1769d1;
-  --color-ink: #102a43;
+  --font-display: "Gabarito", ui-rounded, system-ui, sans-serif;
+  --color-forest: #0b3fa8;
+  --color-mint: #d3e7ff;
+  --color-sand: #f3f8ff;
+  --color-clay: #1558d6;
+  --color-ink: #0a2350;
+  --color-noite: #082a6b;
+  --color-folha: #2fae5b;
+  --color-moeda: #ffc93c;
 }
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #102a43;
-  background: #f7fbff;
+  font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0a2350;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,13 +41,26 @@
   body { min-width: 320px; margin: 0; }
   button, input, textarea, select { font: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
 }
 
 @keyframes flutuar { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
 .animate-flutuar { animation: flutuar 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .animate-flutuar { animation: none; } }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 3px solid #60a5fa;
+  outline: 3px solid #1558d6;
   outline-offset: 3px;
 }
-::selection { color: #fff; background: #124e9a; }
+::selection { color: #fff; background: #0b3fa8; }
+
+/* Árvores do cenário: nascem do chão quando a pessoa conclui uma missão. */
+.arvore { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); transition: transform 600ms cubic-bezier(.34, 1.4, .64, 1); }
+.arvore[data-viva="true"] { transform: scale(1); }
+.chao { transition: fill 900ms ease; }
+/* Em fundo escuro o contorno de foco precisa ser claro. */
+.fundo-escuro :is(a, button):focus-visible { outline-color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arvore, .chao { transition: none; }
+}

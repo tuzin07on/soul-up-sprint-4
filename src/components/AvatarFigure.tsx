@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { AvatarItemId, AvatarMood, AvatarSlot } from '../types/avatar'
 
 type AvatarFigureProps = {
@@ -5,41 +6,43 @@ type AvatarFigureProps = {
   level: number
   mood: AvatarMood
   equipped: Partial<Record<AvatarSlot, AvatarItemId>>
+  halo?: boolean
 }
 
 /** Desenho do avatar em SVG. Cada item equipado é uma camada sobre o corpo. */
-export function AvatarFigure({ aura, level, mood, equipped }: AvatarFigureProps) {
+export function AvatarFigure({ aura, level, mood, equipped, halo = true }: AvatarFigureProps) {
   const wearing = (id: AvatarItemId) => Object.values(equipped).includes(id)
+  const uid = useId() // vários avatares na mesma página não podem repetir ids de gradiente
   const sprouts = Math.min(level, 5)
 
-  return <svg viewBox="0 0 240 280" role="img" aria-label="Avatar Soul Up" className="h-full w-full drop-shadow-[0_20px_30px_rgba(18,78,154,0.25)]">
+  return <svg viewBox="0 0 240 280" role="img" aria-label="Avatar Soul Up" className={`h-full w-full ${halo ? 'drop-shadow-[0_20px_30px_rgba(18,78,154,0.25)]' : ''}`}>
     <defs>
-      <radialGradient id="aura" cx="50%" cy="45%" r="55%">
+      <radialGradient id={`aura-${uid}`} cx="50%" cy="45%" r="55%">
         <stop offset="0%" stopColor={aura} stopOpacity="0.55" />
         <stop offset="100%" stopColor={aura} stopOpacity="0" />
       </radialGradient>
-      <linearGradient id="corpo" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id={`corpo-${uid}`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#3b82f6" />
         <stop offset="100%" stopColor="#1d4ed8" />
       </linearGradient>
-      <linearGradient id="solar" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id={`solar-${uid}`} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#1e3a8a" />
         <stop offset="100%" stopColor="#38bdf8" />
       </linearGradient>
     </defs>
 
-    <circle cx="120" cy="130" r="118" fill="url(#aura)" className="transition-all duration-700" />
+    {halo && <circle cx="120" cy="130" r="118" fill={`url(#aura-${uid})`} className="transition-all duration-700" />}
     <ellipse cx="120" cy="262" rx="62" ry="9" fill="#124e9a" opacity="0.12" />
 
     {wearing('capa') && <path d="M78 128 Q120 112 162 128 L182 236 Q120 250 58 236 Z" fill="#16a34a" opacity="0.9" />}
     {wearing('capa') && <text x="120" y="215" textAnchor="middle" fontSize="26">♻️</text>}
     {wearing('mochila') && <g>
       <rect x="60" y="138" width="34" height="58" rx="9" fill="#1e293b" />
-      <rect x="56" y="128" width="42" height="16" rx="3" fill="url(#solar)" stroke="#e2e8f0" strokeWidth="1.5" />
+      <rect x="56" y="128" width="42" height="16" rx="3" fill={`url(#solar-${uid})`} stroke="#e2e8f0" strokeWidth="1.5" />
       <path d="M63 136 H91 M77 128 V144" stroke="#e2e8f0" strokeWidth="1" />
     </g>}
 
-    <path d="M84 132 Q120 118 156 132 L164 214 Q120 226 76 214 Z" fill="url(#corpo)" />
+    <path d="M84 132 Q120 118 156 132 L164 214 Q120 226 76 214 Z" fill={`url(#corpo-${uid})`} />
     <rect x="100" y="214" width="15" height="34" rx="7" fill="#1e3a8a" />
     <rect x="125" y="214" width="15" height="34" rx="7" fill="#1e3a8a" />
     {wearing('botas')

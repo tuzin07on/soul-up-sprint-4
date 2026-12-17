@@ -3,36 +3,76 @@ import arthurPhoto from '../assets/members/arthur.jpg'
 import guilhermePhoto from '../assets/members/guilherme.jpg'
 import jefersonPhoto from '../assets/members/jeferson.jpg'
 import josuePhoto from '../assets/members/josue.png'
+import { AvatarFigure } from '../components/AvatarFigure'
+import { HomeHero } from '../components/HomeHero'
+import { avatarLevels } from '../data/avatar'
+import type { AvatarItemId, AvatarSlot } from '../types/avatar'
 
-const values = [
-  ['💡', 'Inovação', 'Criamos ideias inovadoras para resolver desafios.'],
-  ['🤝', 'Colaboração', 'Trabalho em equipe focado em resultados.'],
-  ['💻', 'Tecnologia', 'Ferramentas modernas para criar soluções.'],
-  ['🌎', 'Impacto Social', 'Melhorando vidas através da tecnologia.'],
+// O que o avatar veste em cada nível da ilustração (do Semente ao Guardião da Terra).
+const outfits: Partial<Record<AvatarSlot, AvatarItemId>>[] = [
+  {},
+  { pes: 'botas' },
+  { pes: 'botas', rosto: 'oculos' },
+  { pes: 'botas', rosto: 'oculos', costas: 'mochila' },
+  { pes: 'botas', rosto: 'oculos', costas: 'capa', cabeca: 'chapeu' },
+]
+
+// Cada nível fica um degrau acima do anterior (em telas grandes).
+const steps = ['lg:h-24', 'lg:h-36', 'lg:h-48', 'lg:h-60', 'lg:h-72']
+
+const destinations = [
+  ['/desafios', 'Participe de um desafio', 'Escolha uma ação sustentável, registre o que você fez e acompanhe a aprovação.'],
+  ['/comunidade', 'Conte para a comunidade', 'Publique sua ação no mural e veja o que outras pessoas estão fazendo.'],
+  ['/solucao', 'Monte seu avatar', 'Troque seus pontos por chapéu, óculos, capa, mochila e botas.'],
 ]
 
 const members = [
-  ['Arthur Cordão', arthurPhoto],
-  ['Guilherme Novaes', guilhermePhoto],
-  ['Jeferson Faria', jefersonPhoto],
-  ['Josué Menezes', josuePhoto],
+  ['Arthur Cordão', arthurPhoto, 'object-top'],
+  ['Guilherme Novaes', guilhermePhoto, 'object-top'],
+  ['Jeferson Faria', jefersonPhoto, 'object-left-top'],
+  ['Josué Menezes', josuePhoto, 'object-top'],
 ]
 
 export function Home() {
   return <>
     <title>Soul Up — Conexões que transformam</title>
-    <section className="relative isolate overflow-hidden px-5 pb-28 pt-24 md:pb-36 md:pt-32" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85)', backgroundPosition: 'center', backgroundSize: 'cover' }}><div className="absolute inset-0 -z-10 bg-[#063b78]/80" /><div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#062f61]/90 via-[#0b5798]/65 to-[#1769d1]/45" /><div className="relative mx-auto max-w-6xl text-white"><p className="text-sm font-bold tracking-[0.18em] text-blue-100">SOUL UP</p><h1 className="mt-6 max-w-4xl font-serif text-5xl font-bold leading-[1.04] tracking-tight md:text-7xl">Conectando mentes,<br /><span className="text-blue-100">criando soluções,</span><br />transformando vidas.</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-blue-50">A Soul Up nasceu para unir pessoas e tecnologia em prol de soluções reais.</p><div className="mt-9 flex flex-wrap gap-3"><Link to="/sobre" className="rounded-xl bg-white px-6 py-3.5 font-bold text-forest shadow-xl transition hover:-translate-y-1">Conheça o projeto →</Link><Link to="/solucao" className="rounded-xl border border-white/60 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-forest">Ver solução</Link></div></div></section>
+    <HomeHero />
 
-    <section className="mx-auto max-w-6xl px-5 py-14"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{values.map(([icon, title, text]) => <article key={title} className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"><span className="text-3xl">{icon}</span><h2 className="mt-4 font-serif text-xl font-bold text-forest">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div></section>
+    <section className="mx-auto max-w-6xl px-5 pt-20 md:pt-28" aria-labelledby="titulo-niveis">
+      <div className="lg:absolute lg:max-w-md">
+        <h2 id="titulo-niveis" className="font-display text-4xl font-extrabold leading-none tracking-tight text-noite md:text-5xl">De semente a guardião da Terra</h2>
+        <p className="mt-4 text-lg leading-7 text-slate-700">São cinco níveis. Quanto mais você age, mais longe seu avatar chega.</p>
+      </div>
+      <ol className="mt-8 grid gap-3 lg:mt-0 lg:grid-cols-5 lg:items-end lg:gap-0">
+        {avatarLevels.map((level, index) => <li key={level.level} className="flex items-center gap-5 lg:flex-col lg:items-stretch lg:gap-0">
+          <div className="h-28 w-24 shrink-0 lg:-mb-2 lg:h-48 lg:w-full"><AvatarFigure aura={level.aura} level={level.level} mood={index === 0 ? 'neutro' : index === 4 ? 'radiante' : 'feliz'} equipped={outfits[index]} halo={false} /></div>
+          <div className={`lg:bg-clay lg:px-4 lg:pt-4 ${steps[index]}`}><h3 className="font-display text-xl font-bold text-noite lg:text-white">{level.name}</h3><p className="font-display text-slate-600 lg:text-blue-50">{level.minPoints === 0 ? 'Ponto de partida' : `${level.minPoints.toLocaleString('pt-BR')} pontos`}</p></div>
+        </li>)}
+      </ol>
+    </section>
 
-    <section className="mx-auto max-w-6xl px-5 py-16"><div className="grid items-center gap-10 md:grid-cols-2"><div><p className="text-sm font-bold tracking-[0.16em] text-clay">SOBRE NÓS</p><h2 className="mt-3 font-serif text-4xl font-bold leading-tight text-forest">Por que a Soul Up existe?</h2><p className="mt-5 max-w-xl leading-8 text-slate-600">Nosso propósito é aproximar pessoas e resolver problemas através da tecnologia. Queremos criar uma comunidade ativa, acessível e capaz de transformar boas ideias em impacto.</p><div className="mt-8 grid grid-cols-3 gap-3"><Metric value="100+" text="Horas de dedicação" /><Metric value="10" text="Tecnologias" /><Metric value="1" text="Objetivo" /></div></div><img src="/about-team.jpg" alt="Pessoas colaborando em uma mesa" loading="lazy" className="h-96 w-full rounded-[2rem] object-cover object-center shadow-lg" /></div></section>
+    <section className="mt-16 bg-mint lg:mt-0" aria-labelledby="titulo-motivo">
+      <div className="mx-auto grid max-w-6xl md:grid-cols-2 md:px-5">
+        <div className="relative h-72 md:h-auto md:min-h-[480px]"><img src="/about-team.jpg" alt="Pessoas colaborando em uma mesa" width="1200" height="1799" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_60%]" /></div>
+        <div className="self-center px-5 py-12 md:py-20 md:pl-14">
+          <h2 id="titulo-motivo" className="font-display text-4xl font-extrabold leading-none tracking-tight text-noite md:text-5xl">Por que a Soul Up existe?</h2>
+          <p className="mt-6 text-lg leading-8 text-ink">Muita gente quer viver de um jeito mais sustentável, mas não sabe por onde começar nem com quem. A Soul Up junta essas pessoas e mostra que cada atitude conta.</p>
+          <Link to="/sobre" className="mt-8 inline-block rounded-xl bg-forest px-6 py-3.5 font-bold text-white transition-colors hover:bg-noite">Conheça o projeto</Link>
+        </div>
+      </div>
+    </section>
 
-    <section className="mx-auto max-w-6xl px-5 py-16"><div className="grid items-center gap-10 md:grid-cols-2"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Pessoa utilizando tecnologia para colaborar" className="h-80 w-full rounded-[2rem] object-cover shadow-lg" /><div><p className="text-sm font-bold tracking-[0.16em] text-clay">CONHEÇA NOSSA SOLUÇÃO</p><h2 className="mt-3 font-serif text-4xl font-bold leading-tight text-forest">Uma plataforma para conectar pessoas e promover impacto.</h2><p className="mt-5 leading-8 text-slate-600">A Soul Up une comunidade, tecnologia e aprendizado contínuo para incentivar ações sustentáveis de forma simples e gamificada.</p><ul className="mt-6 grid gap-3 text-sm font-semibold text-forest sm:grid-cols-2"><li>✓ Interface simples</li><li>✓ Comunidade ativa</li><li>✓ Recursos inteligentes</li><li>✓ Aprendizado contínuo</li></ul><Link to="/solucao" className="mt-7 inline-block rounded-xl bg-forest px-6 py-3.5 font-bold text-white transition hover:-translate-y-1">Conhecer a solução →</Link></div></div></section>
+    <section className="mx-auto max-w-6xl px-5 py-20 md:py-28" aria-labelledby="titulo-comece">
+      <h2 id="titulo-comece" className="font-display text-4xl font-extrabold leading-none tracking-tight text-noite md:text-5xl">Por onde começar</h2>
+      <ul className="mt-8 divide-y-2 divide-mint border-y-2 border-mint">
+        {destinations.map(([to, title, text]) => <li key={to}><Link to={to} className="group grid gap-1 py-6 md:grid-cols-2 md:items-baseline md:gap-8"><span className="font-display text-2xl font-bold text-clay underline-offset-4 group-hover:underline md:text-3xl">{title}</span><span className="text-lg leading-7 text-slate-700">{text}</span></Link></li>)}
+      </ul>
+    </section>
 
-    <section className="mx-auto max-w-6xl px-5 py-16"><div className="text-center"><p className="text-sm font-bold tracking-[0.16em] text-clay">NOSSO TIME</p><h2 className="mt-3 font-serif text-4xl font-bold text-forest">Pessoas por trás da Soul Up.</h2></div><div className="mt-9 grid grid-cols-2 gap-5 md:grid-cols-4">{members.map(([name, photo]) => <article key={name} className="text-center"><img src={photo} alt={`Foto de ${name}`} className="mx-auto h-40 w-40 rounded-2xl object-cover object-top shadow-md" /><h3 className="mt-4 font-serif text-lg font-bold text-forest">{name}</h3><p className="mt-1 text-sm text-slate-500">Turma 1TDSR</p></article>)}</div><div className="mt-8 text-center"><Link to="/integrantes" className="font-bold text-clay underline underline-offset-4">Conheça todos os integrantes →</Link></div></section>
-
-    <section className="mx-auto max-w-4xl px-5 py-16"><div className="rounded-[2rem] bg-forest p-8 text-white md:p-12"><p className="text-sm font-bold tracking-[0.16em] text-blue-100">PERGUNTAS FREQUENTES</p><h2 className="mt-3 font-serif text-4xl font-bold">Dúvidas sobre a Soul Up?</h2><p className="mt-4 max-w-xl leading-7 text-blue-100">Descubra o que é a plataforma, quem pode participar e como funcionam as ações da comunidade.</p><Link to="/faq" className="mt-7 inline-block rounded-xl bg-white px-6 py-3.5 font-bold text-forest transition hover:-translate-y-1">Ver perguntas frequentes →</Link></div></section>
+    <section className="mx-auto max-w-6xl px-5 pb-20 md:pb-28" aria-labelledby="titulo-time">
+      <div className="flex flex-wrap items-baseline justify-between gap-4"><h2 id="titulo-time" className="font-display text-4xl font-extrabold leading-none tracking-tight text-noite md:text-5xl">Quem faz a Soul Up</h2><Link to="/integrantes" className="font-bold text-clay underline underline-offset-4">Ver todos os integrantes</Link></div>
+      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">{members.map(([name, photo, position]) => <li key={name}><img src={photo} alt={`Foto de ${name}`} width="400" height="500" loading="lazy" className={`aspect-[4/5] w-full rounded-xl bg-mint object-cover ${position}`} /><h3 className="mt-3 font-display text-lg font-bold text-noite">{name}</h3></li>)}</ul>
+      <p className="mt-14 text-lg text-slate-700">Ficou com dúvida? <Link to="/faq" className="font-bold text-clay underline underline-offset-4">Leia as perguntas frequentes</Link></p>
+    </section>
   </>
 }
-
-function Metric({ value, text }: { value: string; text: string }) { return <div><p className="font-serif text-3xl font-bold text-forest">{value}</p><p className="mt-1 text-xs leading-5 text-slate-500">{text}</p></div> }
